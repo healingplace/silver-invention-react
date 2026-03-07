@@ -1,16 +1,44 @@
-# React + Vite
+# Document Uploader (React + Vite)
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+This frontend app provides:
 
-Currently, two official plugins are available:
+- Auth0-based authentication (OIDC)
+- Secure calls to the Document Uploader API using bearer tokens
+- Multi-file upload to `/api/documents/upload`
+- Document list view from `/api/documents`
+- Document delete action via `/api/documents/{documentId}`
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+## Prerequisites
 
-## React Compiler
+- Node.js 20+
+- An Auth0 application configured for SPA login
+- The Document Uploader API running and configured to validate Auth0-issued access tokens
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Environment configuration
 
-## Expanding the ESLint configuration
+Copy `.env.example` to `.env` and set values:
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+- `VITE_API_BASE_URL`: API base URL (default: `https://localhost:7190`)
+- `VITE_ALLOWED_FILE_TYPES`: Comma-separated `accept` list for upload input
+- `VITE_AUTH0_DOMAIN`: Auth0 domain
+- `VITE_AUTH0_CLIENT_ID`: Auth0 SPA client ID
+- `VITE_AUTH0_AUDIENCE`: API audience configured in Auth0 (optional if your API does not require it)
+
+Example:
+
+```bash
+cp .env.example .env
+```
+
+## Run locally
+
+```bash
+npm install
+npm run dev
+```
+
+## Build
+
+```bash
+npm run build
+```
