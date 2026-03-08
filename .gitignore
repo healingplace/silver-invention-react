@@ -63,3 +63,7 @@ sketch
 
 #ignore github copilot
 .github/
+
+.env.production.local
+.env.*.local
+.env
