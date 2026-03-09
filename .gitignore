@@ -62,8 +62,11 @@ sketch
 
 
 #ignore github copilot
-.github/
+.github/prompts
+
 
 .env.production.local
 .env.*.local
 .env
+.github/CONTAINER-APPS-TESTING.md
+.github/SETUP.md
